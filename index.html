@@ -6,11 +6,28 @@
 <title>Gold Loan BT Dashboard</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23ffe600'/%3E%3C/svg%3E">
 <style>
-  html, body { margin: 0; height: 100%; background: #121212; }
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  html, body { margin: 0; height: 100%; background: #121212; color: #d6d6d6; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #msg { display: flex; height: 100%; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box; }
+  #msg a { color: #ffe600; }
 </style>
 </head>
 <body>
-<iframe src="https://script.google.com/macros/s/AKfycbwOttxJMI58UbnQk2L-mc3J5uvtsots6wvzQ2B4xhd4l1iZJT-gncsivSizgbR8BghX/exec" title="Gold Loan BT Dashboard" allow="clipboard-write"></iframe>
+<div id="msg">Loading the dashboard…</div>
+<script>
+/* Loads the dashboard from the Google web app without sending any Google sign-in,
+   so it opens the same way for everyone, however many Google accounts they use. */
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbwOttxJMI58UbnQk2L-mc3J5uvtsots6wvzQ2B4xhd4l1iZJT-gncsivSizgbR8BghX/exec';
+  var msg = document.getElementById('msg');
+  function fail() { msg.innerHTML = 'Could not load the dashboard. <a href="#" onclick="location.reload();return false">Try again</a>'; }
+  fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'dashPage', args: [] }) })
+    .then(function (r) { return r.json(); })
+    .then(function (res) {
+      if (!res || typeof res.result !== 'string') return fail();
+      document.open(); document.write(res.result); document.close();
+    })
+    .catch(fail);
+})();
+</script>
 </body>
 </html>
